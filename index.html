@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>국내 여행지 추천</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="#top">국내 여행지 추천</a>
+    <nav aria-label="주 메뉴">
+      <a href="#top">홈</a>
+      <a href="#destinations">추천 여행지</a>
+      <a href="#themes">테마별 여행</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>이번 주말, 어디로 떠날까요?</h1>
+      <p>푸른 바다와 깊은 산, 오래된 골목까지.<br>가까운 곳에서 만나는 우리나라의 아름다운 풍경을 소개합니다.</p>
+      <a class="button" href="#destinations">여행지 둘러보기</a>
+    </div>
+  </section>
+
+  <main id="destinations">
+    <div class="section-title">
+      <h2>추천 국내 여행지</h2>
+      <span class="help">
+        <button type="button" class="help-icon" aria-label="도움말" aria-describedby="help-tooltip">?</button>
+        <span class="tooltip" id="help-tooltip" role="tooltip">여행지 카드를 클릭하면 상세 정보를 확인할 수 있습니다.</span>
+      </span>
+    </div>
+    <p class="section-intro">가고 싶은 지역을 선택해 보세요.</p>
+
+    <div class="tabs" role="group" aria-label="지역 선택">
+      <button type="button" class="tab" data-filter="all" aria-pressed="true">전체</button>
+      <button type="button" class="tab" data-filter="capital" aria-pressed="false">수도권</button>
+      <button type="button" class="tab" data-filter="gangwon" aria-pressed="false">강원권</button>
+      <button type="button" class="tab" data-filter="chungcheong" aria-pressed="false">충청권</button>
+      <button type="button" class="tab" data-filter="jeolla" aria-pressed="false">전라권</button>
+      <button type="button" class="tab" data-filter="gyeongsang" aria-pressed="false">경상권</button>
+      <button type="button" class="tab" data-filter="jeju" aria-pressed="false">제주</button>
+    </div>
+
+    <div class="filter-bar">
+      <button type="button" class="filter-open" aria-haspopup="dialog">필터</button>
+
+      <div class="sort">
+        <button type="button" class="sort-toggle" aria-expanded="false" aria-controls="sort-menu">정렬: 추천순</button>
+        <ul class="sort-menu" id="sort-menu" hidden>
+          <li><button type="button" data-sort="recommend" aria-pressed="true">추천순</button></li>
+          <li><button type="button" data-sort="name" aria-pressed="false">이름순</button></li>
+          <li><button type="button" data-sort="region" aria-pressed="false">지역순</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="no-result" role="status" hidden>선택한 조건에 맞는 여행지가 없습니다. 조건을 바꿔 보세요.</p>
+
+    <div class="cards">
+      <article class="card" data-region="capital" data-themes="history healing" data-seasons="spring autumn" data-rank="7">
+        <img src="images/gyeongbokgung.jpg" alt="파란 하늘 아래 경복궁의 정문 광화문" loading="lazy">
+        <div class="card-body">
+          <span class="region">서울 종로</span>
+          <h3><button type="button" class="card-open" aria-haspopup="dialog">경복궁</button></h3>
+          <p>조선의 으뜸 궁궐입니다. 광화문을 지나 근정전과 경회루를 거닐며 옛 왕궁의 정취를 느껴 보세요.</p>
+        </div>
+      </article>
+
+      <article class="card" data-region="gangwon" data-themes="sea nature healing" data-seasons="spring summer" data-rank="4">
+        <img src="images/gyeongpo.jpg" alt="모래사장과 나무 산책로가 있는 강릉 경포해변" loading="lazy">
+        <div class="card-body">
+          <span class="region">강원 강릉</span>
+          <h3><button type="button" class="card-open" aria-haspopup="dialog">경포해변</button></h3>
+          <p>넓은 백사장과 솔숲이 이어지는 동해의 대표 해변입니다. 가까운 경포호를 따라 산책하기도 좋습니다.</p>
+        </div>
+      </article>
+
+      <article class="card" data-region="gangwon" data-themes="nature" data-seasons="autumn" data-rank="6">
+        <img src="images/seoraksan.jpg" alt="뾰족한 바위 봉우리가 늘어선 설악산 공룡능선" loading="lazy">
+        <div class="card-body">
+          <span class="region">강원 속초·인제</span>
+          <h3><button type="button" class="card-open" aria-haspopup="dialog">설악산</button></h3>
+          <p>기암괴석과 계곡이 어우러진 명산입니다. 케이블카로 가볍게 오르거나 단풍철 산행을 즐겨 보세요.</p>
+        </div>
+      </article>
+
+      <article class="card" data-region="chungcheong" data-themes="nature healing" data-seasons="spring autumn" data-rank="8">
+        <img src="images/dodamsambong.jpg" alt="남한강 위에 솟은 단양 도담삼봉과 정자" loading="lazy">
+        <div class="card-body">
+          <span class="region">충북 단양</span>
+          <h3><button type="button" class="card-open" aria-haspopup="dialog">도담삼봉</button></h3>
+          <p>남한강 한가운데 솟은 세 개의 바위 봉우리입니다. 잔잔한 강물에 비친 정자와 산 풍경이 운치 있습니다.</p>
+        </div>
+      </article>
+
+      <article class="card" data-region="jeolla" data-themes="history food" data-seasons="spring autumn" data-rank="5">
+        <img src="images/jeonju.jpg" alt="기와지붕이 빼곡한 전주 한옥마을 전경" loading="lazy">
+        <div class="card-body">
+          <span class="region">전북 전주</span>
+          <h3><button type="button" class="card-open" aria-haspopup="dialog">전주 한옥마을</button></h3>
+          <p>기와지붕이 이어지는 골목에서 전통 체험을 즐기고, 비빔밥 같은 전주의 먹거리도 맛볼 수 있습니다.</p>
+        </div>
+      </article>
+
+      <article class="card" data-region="gyeongsang" data-themes="history" data-seasons="spring autumn" data-rank="2">
+        <img src="images/gamcheon.jpg" alt="산비탈을 따라 알록달록한 집이 모인 부산 감천문화마을" loading="lazy">
+        <div class="card-body">
+          <span class="region">부산 사하구</span>
+          <h3><button type="button" class="card-open" aria-haspopup="dialog">감천문화마을</button></h3>
+          <p>산비탈에 층층이 자리한 색색의 집과 골목 벽화가 매력적인 마을입니다. 주민이 사는 곳이니 조용히 둘러보세요.</p>
+        </div>
+      </article>
+
+      <article class="card" data-region="gyeongsang" data-themes="history" data-seasons="spring autumn" data-rank="3">
+        <img src="images/wolji.jpg" alt="조명이 연못에 비치는 경주 동궁과 월지의 야경" loading="lazy">
+        <div class="card-body">
+          <span class="region">경북 경주</span>
+          <h3><button type="button" class="card-open" aria-haspopup="dialog">동궁과 월지</button></h3>
+          <p>신라 왕궁의 별궁 터입니다. 해가 진 뒤 누각과 돌담이 연못에 비치는 야경이 특히 아름답습니다.</p>
+        </div>
+      </article>
+
+      <article class="card" data-region="jeju" data-themes="nature sea" data-seasons="spring autumn" data-rank="1">
+        <img src="images/seongsan.jpg" alt="하늘에서 내려다본 제주 성산일출봉과 바다" loading="lazy">
+        <div class="card-body">
+          <span class="region">제주 서귀포</span>
+          <h3><button type="button" class="card-open" aria-haspopup="dialog">성산일출봉</button></h3>
+          <p>바다에서 솟아오른 화산체입니다. 정상에 오르면 넓은 분화구와 탁 트인 제주 동쪽 해안이 펼쳐집니다.</p>
+        </div>
+      </article>
+    </div>
+
+    <section class="themes" id="themes">
+      <h2>테마별 여행</h2>
+      <p class="section-intro">원하는 분위기에 따라 떠나 보세요.</p>
+
+      <div class="bento">
+        <article class="theme theme-large">
+          <img src="images/theme-nature.jpg" alt="대나무 숲길" loading="lazy">
+          <h3>자연</h3>
+        </article>
+        <article class="theme theme-large">
+          <img src="images/theme-sea.jpg" alt="에메랄드빛 바다와 모래사장" loading="lazy">
+          <h3>바다</h3>
+        </article>
+        <article class="theme theme-small">
+          <img src="images/theme-history.jpg" alt="연못 위의 경복궁 경회루" loading="lazy">
+          <h3>역사·문화</h3>
+        </article>
+        <article class="theme theme-small">
+          <img src="images/theme-food.jpg" alt="돌솥비빔밥 한 상" loading="lazy">
+          <h3>맛집</h3>
+        </article>
+        <article class="theme theme-small">
+          <img src="images/theme-healing.jpg" alt="초록빛 녹차밭" loading="lazy">
+          <h3>힐링</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="monthly">
+      <h2>이달의 추천 여행지</h2>
+      <p class="section-intro">이번 달에는 제주도를 소개합니다.</p>
+
+      <div class="split">
+        <img src="images/jeju-month.jpg" alt="초록 숲에 둘러싸인 제주 천지연폭포" loading="lazy">
+        <div class="split-body">
+          <h3>바람과 바다의 섬, 제주도</h3>
+          <p>한라산을 중심으로 오름과 폭포, 에메랄드빛 해변이 펼쳐지는 섬입니다. 해안도로를 따라 드라이브를 즐기고, 숲길을 천천히 걸으며 쉬어 가기 좋습니다.</p>
+          <a class="button" href="https://www.visitjeju.net/" target="_blank" rel="noopener">자세히 보기<span class="sr-only"> (비짓제주, 새 탭)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <h2>여행자 후기</h2>
+      <p class="section-intro">아래 후기는 화면 구성을 보여 주기 위한 예시입니다.</p>
+
+      <div class="carousel">
+        <button type="button" class="carousel-button prev" aria-label="이전 후기">&#8249;</button>
+        <ul class="carousel-track" tabindex="0" aria-label="여행자 후기 목록">
+          <li class="review">
+            <h3>성산일출봉</h3>
+            <p class="review-stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★<span></span></p>
+            <p class="review-text">계단이 조금 가팔랐지만 정상에서 본 분화구와 바다가 정말 시원했어요. 아침 일찍 가길 잘했습니다.</p>
+            <p class="review-author">바다여행자</p>
+          </li>
+          <li class="review">
+            <h3>전주 한옥마을</h3>
+            <p class="review-stars" role="img" aria-label="별점 5점 만점에 4점">★★★★<span>★</span></p>
+            <p class="review-text">한복을 입고 골목을 걷는 재미가 있었어요. 주말에는 사람이 많아 평일 방문을 추천합니다.</p>
+            <p class="review-author">골목산책</p>
+          </li>
+          <li class="review">
+            <h3>동궁과 월지</h3>
+            <p class="review-stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★<span></span></p>
+            <p class="review-text">해 진 직후의 야경이 가장 예뻤어요. 연못에 비친 누각을 한참 바라봤습니다.</p>
+            <p class="review-author">달빛기록</p>
+          </li>
+          <li class="review">
+            <h3>감천문화마을</h3>
+            <p class="review-stars" role="img" aria-label="별점 5점 만점에 4점">★★★★<span>★</span></p>
+            <p class="review-text">색색의 집들이 사진에 잘 담겼어요. 언덕길이 많으니 편한 신발을 신으세요.</p>
+            <p class="review-author">필름한롤</p>
+          </li>
+          <li class="review">
+            <h3>설악산</h3>
+            <p class="review-stars" role="img" aria-label="별점 5점 만점에 5점">★★★★★<span></span></p>
+            <p class="review-text">케이블카를 타고 올라 단풍을 편하게 즐겼어요. 가을에 다시 가고 싶습니다.</p>
+            <p class="review-author">주말등산러</p>
+          </li>
+          <li class="review">
+            <h3>경포해변</h3>
+            <p class="review-stars" role="img" aria-label="별점 5점 만점에 4점">★★★★<span>★</span></p>
+            <p class="review-text">백사장과 솔숲을 천천히 걷기 좋았어요. 바람이 꽤 불어 겉옷이 있으면 좋겠습니다.</p>
+            <p class="review-author">느린하루</p>
+          </li>
+        </ul>
+        <button type="button" class="carousel-button next" aria-label="다음 후기">&#8250;</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>사진 출처: 위키미디어 공용 (화면 크기에 맞게 잘라서 표시)</p>
+    <ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_in_front_of_Seongsan_Ilchulbong_volcano_at_blue_hour_in_Jeju_Island_South_Korea.jpg">첫 화면</a> © Basile Morin, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg">성산일출봉</a> © Korea.net / Korean Culture and Information Service, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Colorful_houses_in_Gamcheon_Culture_Village_at_sunset_in_Busan_South_Korea.jpg">감천문화마을</a> © Basile Morin, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Donggung_Palace_%26_Wolji_Pond,_Gyeongju_-_Donggung2687.jpg">동궁과 월지</a> lumoplank, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Gyeongpo_Beach_20220502_010.jpg">경포해변</a> © Mobius6, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Jeonju_Hanok_Maeul_02.jpg">전주 한옥마을</a> Bernard Gagnon, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Dinosaur_Ridge_of_Seoraksan.jpg">설악산</a> © Taewangkorea, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Korea-Damyang-Juknogwon-Bamboo_Garden-06.jpg">테마: 자연</a> © Byungjoon Kim, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Hyeopjae_Beach_Scenery.jpg">테마: 바다</a> © Lcarrion88, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Gyeonghoeru_(Royal_Banquet_Hall)_at_Gyeongbokgung_Palace,_Seoul.jpg">테마: 역사·문화</a> © Frank Schulenburg, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Bibim-bap_2.jpg">테마: 맛집</a> © Jirka Matousek, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Boseong_tea_field.jpg">테마: 힐링</a> © revi, <a href="https://creativecommons.org/licenses/by/2.0/kr/">CC BY 2.0 KR</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Cheonjiyeon_waterfall_jeju_korea_2.jpg">이달의 추천 여행지</a> © Sgroey, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Gwanghwamun_20240413.jpg">경복궁</a> © *Youngjin, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Korea-Danyang-Dodamsambong_3087-07.JPG">도담삼봉</a> © Steve46814, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+    </ul>
+  </footer>
+  <dialog class="modal" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="닫기">&times;</button>
+      <div class="modal-scroll">
+        <img class="modal-image" alt="">
+        <div class="modal-body">
+          <span class="region modal-region"></span>
+          <h3 id="modal-title"></h3>
+          <p class="modal-description"></p>
+          <h4>주요 볼거리</h4>
+          <ul class="modal-sights"></ul>
+          <h4>추천 방문 시기</h4>
+          <p class="modal-season"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="drawer" aria-labelledby="drawer-title">
+    <form class="drawer-box">
+      <div class="drawer-head">
+        <h3 id="drawer-title">필터</h3>
+        <button type="button" class="drawer-close" aria-label="닫기">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <fieldset>
+          <legend>여행 테마</legend>
+            <label><input type="checkbox" name="theme" value="nature"> 자연</label>
+            <label><input type="checkbox" name="theme" value="sea"> 바다</label>
+            <label><input type="checkbox" name="theme" value="history"> 역사·문화</label>
+            <label><input type="checkbox" name="theme" value="food"> 맛집</label>
+            <label><input type="checkbox" name="theme" value="healing"> 힐링</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>추천 계절</legend>
+            <label><input type="checkbox" name="season" value="spring"> 봄</label>
+            <label><input type="checkbox" name="season" value="summer"> 여름</label>
+            <label><input type="checkbox" name="season" value="autumn"> 가을</label>
+            <label><input type="checkbox" name="season" value="winter"> 겨울</label>
+        </fieldset>
+      </div>
+
+      <button type="submit" class="drawer-apply">적용</button>
+    </form>
+  </dialog>
+
+  <div class="toast" role="status"></div>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
